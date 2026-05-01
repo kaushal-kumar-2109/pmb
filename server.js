@@ -14,6 +14,8 @@ mongoose.connect(process.env.DATABSE_URL || process.env.DATABSE_SRV_URL)
     .catch(err => console.error(err));
 
 app.use('/api', require('./routes'));
-
+app.get('/',(req,res)=>{
+    return res.send({"Status":"Working fine"});
+});
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
